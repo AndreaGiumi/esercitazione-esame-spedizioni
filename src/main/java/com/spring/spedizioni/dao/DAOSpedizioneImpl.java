@@ -38,7 +38,7 @@ public class DAOSpedizioneImpl implements DAOSpedizione {
         if(spedizioniMap.containsKey(idSpedizione)){
             return spedizioniMap.remove(idSpedizione);
         }else{
-            throw new RuntimeException("Spedizione con id " + idSpedizione + " non trovata");
+            throw new NonTrovatoException("Spedizione con id " + idSpedizione + " non trovata");
         }
     }
 
@@ -52,7 +52,7 @@ public class DAOSpedizioneImpl implements DAOSpedizione {
         Spedizione trovata = spedizioniMap.get(idSpedizione);
 
         if(trovata == null){
-            throw new RuntimeException("Spedizione con id " + idSpedizione + " non trovata");
+            throw new NonTrovatoException("Spedizione con id " + idSpedizione + " non trovata");
         }
         return trovata;
     }

@@ -33,7 +33,7 @@ public class DAODestinazioneImpl implements DAODestinazione {
          Destinazione trovata = destinazioneMap.get(idDestinazione);
 
          if(trovata == null){
-            throw new RuntimeException("Destinazione con id " + idDestinazione + " non trovata");
+            throw new NonTrovatoException("Destinazione con id " + idDestinazione + " non trovata");
          }
 
          return trovata;
