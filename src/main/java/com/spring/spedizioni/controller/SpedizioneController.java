@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import com.spring.spedizioni.dao.NonTrovatoException;
 import com.spring.spedizioni.dto.ApriSpedizioneDTO;
@@ -81,5 +83,17 @@ public class SpedizioneController {
     @ResponseStatus(HttpStatus.CONFLICT)                // 409
     public Map<String, String> gestisciConflitto(OperazioneNonConsentitaException e){
         return  Map.of("errore", e.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)            // 400
+    public Map<String, String> gestisciParametroNonValido(MethodArgumentTypeMismatchException e){
+        return Map.of("errore", "Valore non valido per il parametro: " + e.getName());
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)            // 400
+    public Map<String, String> gestisciBodyNonValido(HttpMessageNotReadableException e){
+        return Map.of("errore", "Corpo della richiesta non valido o stato non ammesso");
     }
 }

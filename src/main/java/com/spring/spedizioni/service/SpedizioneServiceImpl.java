@@ -65,10 +65,11 @@ public class SpedizioneServiceImpl implements SpedizioneService {
 
     @Override
     public SpedizioneDTO chiudiSpedizione(int idSpedizione, Stato stato) {
+        Spedizione spedizione = daoSpedizione.getSpedizioneById(idSpedizione);
+
         if(stato != Stato.CHIUSA){
             throw new RichiestaNonValidaException("L'unico stato ammesso è CHIUSA");
         }
-        Spedizione spedizione = daoSpedizione.getSpedizioneById(idSpedizione);
 
         if(spedizione.getColli().isEmpty()){
             throw new OperazioneNonConsentitaException("Non puoi chiudere una spedizione vuota!");

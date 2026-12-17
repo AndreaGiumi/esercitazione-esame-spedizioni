@@ -1,8 +1,6 @@
 package com.spring.spedizioni.dao;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import org.springframework.stereotype.Repository;
@@ -21,11 +19,6 @@ public class DAODestinazioneImpl implements DAODestinazione {
         destinazioneMap.put(2, new Destinazione(2, "Firenze"));
         destinazioneMap.put(3, new Destinazione(3, "Bologna"));
 
-    }
-
-    @Override
-    public List<Destinazione> getAllDestinazioni() {
-        return new ArrayList<>(destinazioneMap.values());
     }
 
     @Override
